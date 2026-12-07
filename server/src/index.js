@@ -7,7 +7,7 @@ const { getOrderTelemetry } = require('./data/telemetryService');
 const orchestrator = require('./agents/orchestrator');
 const paypalClient = require('./paypalClient');
 const aiEngine = require('./aiEngine');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 const enrichDispute = (d) => {
   if (!d) return d;
@@ -192,7 +192,7 @@ app.post('/api/disputes/simulate-attack', (req, res) => {
       prior_dispute_count: Math.floor(Math.random() * 2),
     },
     transaction_details: {
-      transaction_id: `TX${uuidv4().substring(0, 12).toUpperCase()}`,
+      transaction_id: `TX${randomUUID().substring(0, 12).toUpperCase()}`,
       order_id: orderId,
       invoice_id: `INV-2026-${randomNum}`,
       purchase_date: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),

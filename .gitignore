@@ -23,3 +23,5 @@ Thumbs.db
 *.local.json
 .impeccable/config.local.json
 
+.vercel
+.env*
